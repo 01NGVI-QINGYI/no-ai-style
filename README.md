@@ -29,6 +29,9 @@
 
 **No AI Style** strips out the mechanical phrasing that makes prose read like a template—empty lead-ins, stacked hedges, and defensive self-justification—without altering the underlying claims. Facts, numbers, citations, methods, and limitations stay intact, and the voice remains yours.
 
+- **Best for**: Checking, lightly polishing, or drafting academic papers, technical docs, research notes, and professional emails.
+- **What it never does**: It will not invent facts beyond your notes or rewrite passages that already read naturally.
+
 > **Before:** For clarity, it should be mentioned that the device supports two USB ports.
 >
 > **After:** The device supports two USB ports.
