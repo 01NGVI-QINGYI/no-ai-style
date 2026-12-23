@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="docs/images/panel-en.png" width="320" alt="モード選択パネル（英語 UI）：Check、Polish、Draft">
-  <img src="docs/images/panel-zh.png" width="320" alt="モード選択パネル（中国語 UI）：检查、润色、起草">
+  <img src="docs/images/panel-en.png" width="330" alt="モード選択パネル（英語 UI）：Check、Polish、Draft">
+  <img src="docs/images/panel-zh.png" width="330" alt="モード選択パネル（中国語 UI）：检查、润色、起草">
 </p>
 
 <h3 align="center">No AI Style</h3>
@@ -139,6 +139,6 @@ python3 skills/no-ai-style/scripts/compare_anchors.py before.md after.md --forma
 
 ## ライセンス
 
-[MIT](LICENSE) · スキル v1.0 · DSH プラグイン v1.2.2 · 作者 [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
+[MIT](LICENSE) · スキル v1.0 · DSH プラグイン v1.3.0 · 作者 [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
 
 本プロジェクトの目的は読みやすく誠実な文章を作成することであり、AI 検出器の回避ではありません。編集規則の詳細は [SKILL.md](skills/no-ai-style/SKILL.md) を参照してください。

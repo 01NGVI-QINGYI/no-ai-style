@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="docs/images/panel-zh.png" width="320" alt="中文界面下的模式面板：检查、润色、起草">
-  <img src="docs/images/panel-en.png" width="320" alt="英文界面下的同一面板：Check、Polish、Draft">
+  <img src="docs/images/panel-zh.png" width="330" alt="中文界面下的模式面板：检查、润色、起草">
+  <img src="docs/images/panel-en.png" width="330" alt="英文界面下的同一面板：Check、Polish、Draft">
 </p>
 
 <h3 align="center">No AI Style</h3>
@@ -139,6 +139,6 @@ python3 skills/no-ai-style/scripts/compare_anchors.py before.md after.md --forma
 
 ## 许可证
 
-[MIT](LICENSE) · 技能 v1.0 · DSH 插件 v1.2.2 · 作者 [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
+[MIT](LICENSE) · 技能 v1.0 · DSH 插件 v1.3.0 · 作者 [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
 
 本项目旨在提升文本的可读性与严谨性，而非规避 AI 检测器。完整编辑规则请参阅 [SKILL.md](skills/no-ai-style/SKILL.md)。

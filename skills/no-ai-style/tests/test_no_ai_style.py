@@ -163,7 +163,9 @@ class TestCompactGuidance(unittest.TestCase):
     def test_attribution_and_unknown_markers_remain(self):
         for phrase in ('retain attribution', '[EVIDENCE GAP]', '[INTERPRETATION FLAG]'):
             self.assertIn(phrase, self.skill)
-        self.assertIn('blocks `ready`', self.readme)
+        # The README states the same guarantee in prose; match the claim, not one
+        # historical wording of it.
+        self.assertRegex(self.readme, r'blocks (a )?`ready`')
 
     def test_no_repeated_defensive_script_language(self):
         self.assertNotIn('A clean report is not proof', self.skill)

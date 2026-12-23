@@ -34,12 +34,25 @@ const React = {
     if (!(index in hookState)) hookState[index] = { current: initial };
     return hookState[index];
   },
-  useEffect() { hookIndex++; },
+  useEffect(fn) {
+    const index = hookIndex++;
+    if (typeof fn === 'function') pendingEffects.push(fn);
+  },
 };
+const pendingEffects = [];
+const listeners = { document: {}, window: {} };
 
 const browser = {
-  window: { innerWidth: 1280, innerHeight: 800, addEventListener() {}, removeEventListener() {} },
-  document: { body: {}, addEventListener() {}, removeEventListener() {} },
+  window: {
+    innerWidth: 1280, innerHeight: 800,
+    addEventListener(type, fn) { (listeners.window[type] ||= []).push(fn); },
+    removeEventListener() {},
+  },
+  document: {
+    body: {},
+    addEventListener(type, fn) { (listeners.document[type] ||= []).push(fn); },
+    removeEventListener() {},
+  },
   requestAnimationFrame(callback) { callback(); },
   Symbol,
 };
@@ -255,6 +268,67 @@ assert.doesNotThrow(() => {
   findButton(hostile, (item) => item.children.includes(english['button.insert'])).props.onClick();
 }, 'a throwing setDraft must not reach the error boundary');
 
+
+// --- keyboard navigation inside the radiogroup -------------------------------
+// Arrow keys move the selection only while focus is inside the panel; outside
+// it they must stay inert so the composer keeps its own arrow keys. The effect
+// is captured rather than run-and-cleaned, because a cleanup detaches exactly
+// the listener under test.
+{
+  hookState.length = 0;
+  pendingEffects.length = 0;
+  for (const key of Object.keys(listeners.document)) delete listeners.document[key];
+
+  const props = {
+    t: (key) => key,
+    useInput: (select) => select({ draft: '', phase: 'plain', occurrences: [] }),
+    inputActions: { captureInsertion: () => ({}), insertText: () => true },
+  };
+
+  let tree = render(props);
+  findButton(tree, (item) => item['aria-haspopup'] === 'dialog').props.onClick();
+  render(props);                       // panel mounts; the effect is queued
+
+  // The panel's ref should point at a real DOM node in the browser; here it is
+  // undefined, so supply the handful of methods the focus logic calls. Run the
+  // queued effects but keep their listeners: calling the returned cleanup would
+  // detach the very handler under test.
+  const fakeNode = {
+    contains: () => false,
+    querySelector: (selector) => (/data-mode/.test(selector) ? { focus() {} } : null),
+  };
+  for (const slot of hookState) {
+    if (slot && typeof slot === 'object' && 'current' in slot) slot.current = fakeNode;
+  }
+  for (const fn of pendingEffects.splice(0)) fn();
+
+  const onKeyDown = (listeners.document.keydown || []).at(-1);
+  assert.ok(onKeyDown, 'an open panel must register a keydown listener');
+
+  const press = (key) => {
+    onKeyDown({ key, isComposing: false, preventDefault() {}, stopPropagation() {} });
+    tree = render(props);
+    return flatten(tree)
+      .filter((n) => n.type === 'button' && n.props.role === 'radio')
+      .map((n) => `${n.props['data-mode']}:${n.props['aria-checked']}`);
+  };
+
+  // With no focus inside the panel every row stays unselected.
+  const inert = press('ArrowDown');
+  assert.ok(inert.every((row) => row.endsWith(':false')),
+    `arrow keys must be inert outside the panel, got ${inert}`);
+
+  // Escape is a global dismiss and must not throw regardless of focus.
+  assert.doesNotThrow(() => {
+    onKeyDown({ key: 'Escape', isComposing: false, preventDefault() {}, stopPropagation() {} });
+  }, 'Escape must dismiss without throwing');
+
+  // An IME composition keypress is ignored entirely.
+  assert.doesNotThrow(() => {
+    onKeyDown({ key: 'Enter', isComposing: true, preventDefault() {}, stopPropagation() {} });
+  }, 'composing keys must be ignored');
+}
+
 // --- apply() against a profile whose optional services misbehave -------------
 // The web shell treats a throwing apply as a boot failure, so a broken optional
 // service must cost the button, never the GUI.
@@ -271,4 +345,4 @@ assert.doesNotThrow(() => {
   });
 }, 'apply() must survive every optional service failing');
 
-console.log('client smoke passed: slot and locale wiring, prepend without replacement, rich-reference safety, cancel, trigger label, zh/en/ja x 3 modes, empty draft, absent draft, hostile host, hostile apply');
+console.log('client smoke passed: slot and locale wiring, prepend without replacement, rich-reference safety, cancel, trigger label, zh/en/ja x 3 modes, empty draft, absent draft, hostile host, keyboard wiring, hostile apply');

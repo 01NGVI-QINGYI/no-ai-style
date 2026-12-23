@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="docs/images/panel-en.png" width="320" alt="The no ai style mode panel: Check, Polish, Draft">
-  <img src="docs/images/panel-zh.png" width="320" alt="The same panel in Chinese: 检查、润色、起草">
+  <img src="docs/images/panel-en.png" width="330" alt="The no ai style mode panel: Check, Polish, Draft">
+  <img src="docs/images/panel-zh.png" width="330" alt="The same panel in Chinese: 检查、润色、起草">
 </p>
 
 <h3 align="center">No AI Style</h3>
@@ -139,6 +139,6 @@ Both scripts run entirely offline. Treat their output as review prompts rather t
 
 ## License
 
-[MIT](LICENSE) · Skill v1.0 · DSH plugin v1.2.2 · by [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
+[MIT](LICENSE) · Skill v1.0 · DSH plugin v1.3.0 · by [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
 
 Built for clear, faithful writing—not AI-detector evasion. Full editorial rules are in [SKILL.md](skills/no-ai-style/SKILL.md).
